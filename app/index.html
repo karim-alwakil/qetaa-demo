@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1d2bd8">
+<title>قطعة | اطلب قطع غيار عربيتك</title>
+<meta name="description" content="نسخة تجريبية من تطبيق قطعة: اطلب قطعة غيار، استلم السعر، ادفع بإنستاباي أو محفظة، وتابع التوصيل.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f5f9;--card:#ffffff;--ink:#14161f;--mute:#5b6070;--line:#e1e4ec;--acc:#1d2bd8;--acc2:#e8eaff;--good:#0f6b3a;--goodbg:#e3f4ea;--warn:#8a5a00;--warnbg:#fff3d6;--bad:#b3261e;--badbg:#fbe5e3}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,Tahoma,sans-serif}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.shell{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+.bar{background:var(--acc);color:#fff;padding:20px 18px 18px;border-radius:0 0 22px 22px}
+.bar h1{margin:0;font-size:26px;font-weight:800;line-height:1.3}
+.bar p{margin:2px 0 0;opacity:.9;font-size:14px}
+.demo{background:var(--warnbg);color:var(--warn);font-size:13px;font-weight:600;text-align:center;padding:6px 12px}
+.body{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card h2{margin:0 0 6px;font-size:18px}
+.btn{width:100%;min-height:52px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-weight:700;font-size:17px}
+.btn.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.btn.bad{background:var(--bad)}
+.btn.sm{min-height:44px;font-size:15px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:14px;font-weight:700;margin:12px 0 6px}
+label:first-child{margin-top:0}
+.in{width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+textarea.in{min-height:76px}
+.opt{color:var(--mute);font-weight:600}
+.muted{color:var(--mute)}.small{font-size:14px}
+.err{color:var(--bad);font-weight:700;font-size:14px}
+.steps3{display:grid;gap:10px}
+.s3{display:flex;gap:12px;align-items:flex-start}
+.s3 b.n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--acc2);color:var(--acc);display:grid;place-items:center;font-weight:800}
+.olist{display:flex;flex-direction:column;gap:8px}
+.oitem{width:100%;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap;background:var(--acc2);color:var(--acc)}
+.chip.w{background:var(--warnbg);color:var(--warn)}.chip.g{background:var(--goodbg);color:var(--good)}.chip.b{background:var(--badbg);color:var(--bad)}
+.track{list-style:none;margin:0;padding:0}
+.track li{display:flex;gap:12px;align-items:flex-start;padding:7px 0;color:var(--mute);position:relative}
+.track li .d{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--line);margin-top:5px;background:#fff}
+.track li.done{color:var(--ink)}.track li.done .d{background:var(--acc);border-color:var(--acc)}
+.track li.now{color:var(--ink);font-weight:700}.track li.now .d{border-color:var(--acc);box-shadow:0 0 0 4px var(--acc2)}
+.line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.line:last-child{border-bottom:0}
+.line b{white-space:nowrap}
+.total{font-size:18px}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.pay label{margin:0;border:1.5px solid var(--line);border-radius:12px;padding:10px;display:flex;gap:8px;align-items:center;min-height:48px;background:#fff}
+.pay input:checked+span{color:var(--acc)}
+.acct{background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px}
+.thumb{width:100%;max-height:180px;object-fit:contain;border-radius:12px;margin-top:8px;background:var(--bg)}
+.spin{width:22px;height:22px;border:3px solid var(--acc2);border-top-color:var(--acc);border-radius:50%;animation:sp 1s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.wait{display:flex;gap:12px;align-items:center}
+.foot{text-align:center;padding:16px;font-size:13px;color:var(--mute)}
+.foot button{background:none;border:0;color:var(--acc);font-weight:700;text-decoration:underline;min-height:44px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="demo">نسخة تجريبية: الأسعار والتوصيل هنا محاكاة للتوضيح</div>
+<div id="view"></div>
+<div class="foot">قطعة © 2026 · <button type="button" id="reset">ابدأ التجربة من الأول</button></div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const egp=n=>Math.round(n).toLocaleString('en-US')+' جنيه';
+const AREAS=['مدينة نصر','مصر الجديدة','شبرا','الدقي','فيصل','المعادي','التجمع الخامس','6 أكتوبر','العبور'];
+const BRANDS=['هيونداي','كيا','تويوتا','نيسان','شيفروليه','رينو','سكودا','فولكس فاجن','بي واي دي','شيري','إم جي','ميتسوبيشي','بيجو','فيات','أخرى'];
+const STEPS=[['requested','استلمنا طلبك'],['quoted','السعر جاهز'],['payment_sent','الدفع اتبعت'],['confirmed','الدفع اتأكد'],['proof','القطعة اتراجعت عند التاجر'],['picked','المندوب في الطريق'],['delivered','القطعة وصلت']];
+const LABEL={requested:['بندوّر على قطعتك',''],quoted:['السعر جاهز','w'],payment_sent:['بنراجع الدفع','w'],confirmed:['الدفع اتأكد',''],proof:['القطعة جاهزة',''],picked:['المندوب في الطريق',''],delivered:['وصلت','g'],returned:['بنرجّع القطعة الغلط','b']};
+const AUTO={requested:['quoted',4000],payment_sent:['confirmed',4000],confirmed:['proof',4000],proof:['picked',5000],picked:['delivered',8000]};
+const RIDERS=['محمد علي','إسلام حمدي','طارق سعد','أيمن رضا'];
+const PRICES=[[/تيل|فحمات|فرامل/,[550,1400]],[/فلتر/,[150,450]],[/بوجي/,[300,900]],[/سير/,[350,1200]],[/طرمب|طلمب/,[900,2600]],[/مساعد|ممتص/,[1400,4200]],[/دينامو|مارش/,[2200,5500]],[/رادياتير|ردياتير/,[1500,3800]],[/فانوس|فانوس|شمعة|كشاف/,[1200,4500]],[/دبرياج|كلتش/,[1800,4800]],[/حساس/,[450,1600]],[/مقص|مساعدين/,[700,2000]]];
+const KEY='qetaa_app_ar_v1';
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!Array.isArray(S.orders))S={orders:[],seq:2001};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let screen={n:'home'},photo='';
+
+function quoteFor(part){
+  let r=[400,1200];for(const [re,rng] of PRICES)if(re.test(part)){r=rng;break}
+  const price=Math.round((r[0]+Math.random()*(r[1]-r[0]))/10)*10;
+  const km=Math.round((3+Math.random()*9)*2)/2;
+  return {price,km,fee:Math.max(25,Math.round(4*km)),quality:Math.random()<.35?'أصلي (وكالة)':'بديل ممتاز',eta:Math.random()<.5?'ساعة':'ساعتين',area:AREAS[Math.floor(Math.random()*AREAS.length)]};
+}
+function setStatus(o,s){o.status=s;o.hist=o.hist||[];o.hist.push({s,t:Date.now()});const a=AUTO[s];o.dueAt=a?Date.now()+a[1]:0}
+function tick(){
+  let ch=false;
+  for(const o of S.orders){
+    if(o.dueAt&&Date.now()>=o.dueAt){const nx=AUTO[o.status][0];
+      if(nx==='quoted')Object.assign(o,{q:quoteFor(o.part)});
+      if(nx==='picked')o.rider=RIDERS[Math.floor(Math.random()*RIDERS.length)];
+      setStatus(o,nx);ch=true}
+  }
+  if(ch){save();if(screen.n!=='new')render()}
+}
+setInterval(tick,1000);
+
+function render(){
+  const V=$('view');let h='';
+  if(screen.n==='home'){
+    const list=[...S.orders].sort((a,b)=>b.created-a.created);
+    h=`<div class="bar"><h1>قطعة</h1><p>القطعة الصح، بسعر واضح، لحد باب الورشة. النهارده.</p></div>
+    <div class="body">
+    <button class="btn" data-a="new" style="min-height:58px;font-size:19px">اطلب قطعة</button>
+    <div class="card"><h2>بتشتغل إزاي؟</h2><div class="steps3">
+    <div class="s3"><b class="n">1</b><div><b>ابعت طلبك</b><div class="small muted">العربية واسم القطعة، وصورة لو معاك.</div></div></div>
+    <div class="s3"><b class="n">2</b><div><b>استلم سعر واحد واضح</b><div class="small muted">القطعة والتوصيل والإجمالي، من تاجر موثوق.</div></div></div>
+    <div class="s3"><b class="n">3</b><div><b>ادفع واستلم</b><div class="small muted">بإنستاباي أو محفظة، والمندوب يجيبها لحد عندك.</div></div></div>
+    </div></div>
+    <h2 style="margin:6px 0 0;font-size:20px">طلباتي</h2>
+    <div class="olist">${list.length?list.map(o=>{const L=LABEL[o.status];return `<button class="oitem" data-a="open" data-id="${esc(o.id)}"><span><b>${esc(o.part)}</b><br><span class="small muted">${esc(o.car.brand)} ${esc(o.car.model)} ${esc(o.car.year)}</span></span><span class="chip ${L[1]}">${L[0]}</span></button>`}).join(''):'<div class="card small muted">لسه مفيش طلبات. اضغط "اطلب قطعة" وجرّب.</div>'}</div>
+    </div>`;
+  }
+  if(screen.n==='new'){
+    h=`<div class="bar"><h1>اطلب قطعة</h1><p>الحقول اللي عليها * مطلوبة</p></div>
+    <form class="body" id="f" novalidate>
+    <div class="card">
+    <label for="brand">ماركة العربية *</label><select class="in" id="brand">${BRANDS.map(b=>`<option>${b}</option>`).join('')}</select>
+    <div class="row2"><div><label for="model">الموديل *</label><input class="in" id="model" placeholder="مثلًا إلنترا HD"></div>
+    <div><label for="year">سنة الصنع *</label><input class="in" id="year" inputmode="numeric" placeholder="2015"></div></div>
+    <label for="engine">المحرك *</label><input class="in" id="engine" placeholder="مثلًا 1600 سي سي">
+    <label for="vin">رقم الشاسيه <span class="opt">(اختياري)</span></label><input class="in" id="vin" dir="ltr" placeholder="17 حرف ورقم">
+    </div>
+    <div class="card">
+    <label for="part">اسم القطعة *</label><input class="in" id="part" placeholder="مثلًا تيل فرامل أمامي">
+    <label for="pno">رقم القطعة <span class="opt">(اختياري)</span></label><input class="in" id="pno" dir="ltr">
+    <label for="photo">صورة القطعة القديمة <span class="opt">(اختياري)</span></label><input class="in" id="photo" type="file" accept="image/*"><img id="prev" class="thumb" alt="صورة القطعة اللي اترفعت" hidden>
+    <label for="note">ملاحظات <span class="opt">(اختياري)</span></label><textarea class="in" id="note" placeholder="أي حاجة تساعدنا نلاقيها"></textarea>
+    </div>
+    <div class="card"><label for="area">التوصيل لـ *</label><select class="in" id="area">${AREAS.map(a=>`<option>${a}</option>`).join('')}</select></div>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn" type="submit">ابعت الطلب</button>
+    <button class="btn ghost" type="button" data-a="home">رجوع</button>
+    </form>`;
+  }
+  if(screen.n==='order'){
+    const o=S.orders.find(x=>x.id===screen.id);if(!o){screen={n:'home'};return render()}
+    const q=o.q,idx=o.status==='returned'?6:STEPS.findIndex(s=>s[0]===o.status);
+    h=`<div class="bar"><h1>${esc(o.part)}</h1><p>طلب رقم ${esc(o.id)} · ${esc(o.car.brand)} ${esc(o.car.model)} ${esc(o.car.year)}</p></div><div class="body">
+    <div class="card"><ul class="track">${STEPS.map(([s,l],i)=>`<li class="${i<idx||(o.status==='delivered'&&i===idx)?'done':i===idx?'now':''}"><span class="d"></span>${l}</li>`).join('')}</ul></div>`;
+    if(o.status==='requested')h+=`<div class="card wait"><span class="spin" aria-hidden="true"></span><div><b>بندوّر على قطعتك عند التجار</b><div class="small muted">هيوصلك سعر واحد شامل التوصيل خلال دقايق.</div></div></div>`;
+    if(q&&o.status!=='requested'){
+      h+=`<div class="card"><h2>السعر</h2>
+      <div class="line"><span>${esc(o.part)}<br><span class="small muted">${esc(q.quality)}</span></span><b>${egp(q.price)}</b></div>
+      <div class="line"><span>التوصيل<br><span class="small muted">${q.km} كم</span></span><b>${egp(q.fee)}</b></div>
+      <div class="line total"><span><b>الإجمالي</b></span><b>${egp(q.price+q.fee)}</b></div>
+      <div class="small muted" style="margin-top:6px">جاهزة خلال ${esc(q.eta)} بعد الدفع، من تاجر موثّق في ${esc(q.area)}.</div></div>`;
+    }
+    if(o.status==='quoted'){
+      h+=`<form class="card" id="pf" novalidate><h2>ادفع وأكّد الطلب</h2>
+      <div class="pay"><label><input type="radio" name="pm" value="instapay" checked> <span>إنستاباي</span></label><label><input type="radio" name="pm" value="wallet"> <span>محفظة إلكترونية</span></label></div>
+      <div class="acct">حوّل ${egp(q.price+q.fee)} على حساب الشركة اللي هيظهر هنا في التطبيق الحقيقي، وبعدين اكتب رقم العملية.</div>
+      <label for="ref">رقم عملية التحويل *</label><input class="in" id="ref" dir="ltr" placeholder="IP-12345">
+      <div class="small muted" style="margin-top:6px">مفيش إلغاء بعد الدفع في المرحلة دي.</div>
+      <div class="err" id="perr" role="alert"></div>
+      <button class="btn" type="submit" style="margin-top:10px">دفعت</button></form>`;
+    }
+    if(o.status==='payment_sent')h+=`<div class="card wait"><span class="spin" aria-hidden="true"></span><div><b>بنراجع التحويل</b><div class="small muted">رقم العملية ${esc(o.payRef)}.</div></div></div>`;
+    if(o.status==='confirmed')h+=`<div class="card wait"><span class="spin" aria-hidden="true"></span><div><b>بنتأكد من القطعة عند التاجر</b><div class="small muted">التاجر بيبعت صورة القطعة برقمها قبل ما المندوب يتحرك.</div></div></div>`;
+    if(o.status==='proof')h+=`<div class="card wait"><span class="spin" aria-hidden="true"></span><div><b>القطعة مطابقة لطلبك</b><div class="small muted">بنبعت أقرب مندوب للتاجر.</div></div></div>`;
+    if(o.status==='picked')h+=`<div class="card wait"><span class="spin" aria-hidden="true"></span><div><b>${esc(o.rider)} في الطريق ليك</b><div class="small muted">موتوسيكل · هيكلمك قبل ما يوصل.</div></div></div>`;
+    if(o.status==='delivered'&&!o.ok)h+=`<div class="card"><h2>القطعة وصلت مظبوطة؟</h2><div class="row2" style="margin-top:8px"><button class="btn sm" data-a="ok">أيوه، تمام</button><button class="btn sm bad" data-a="wrong">القطعة غلط</button></div></div>`;
+    if(o.status==='delivered'&&o.ok)h+=`<div class="card"><h2>شكرًا، الطلب خلص</h2><div class="small muted">نتمنى نشوفك تاني. اطلب أي قطعة في أي وقت.</div></div>`;
+    if(o.status==='returned')h+=`<div class="card"><h2>آسفين على كده</h2><div class="small">المندوب هيرجّع القطعة للتاجر، وهنلاقيلك القطعة الصح من غير أي مصاريف توصيل زيادة عليك.</div></div>`;
+    h+=`<button class="btn ghost" data-a="home">طلباتي</button></div>`;
+  }
+  V.innerHTML=h;
+  if(screen.n==='new'){
+    $('photo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{$('prev').src=rd.result;$('prev').hidden=false;photo=f.size<250000?rd.result:''};rd.readAsDataURL(f)});
+    $('f').addEventListener('submit',e=>{e.preventDefault();const v=id=>$(id).value.trim();
+      if(!v('model')||!v('year')||!v('engine')||!v('part')){$('err').textContent='من فضلك اكتب الموديل والسنة والمحرك واسم القطعة.';return}
+      const o={id:String(S.seq++),created:Date.now(),car:{brand:v('brand'),model:v('model'),year:v('year'),engine:v('engine'),vin:v('vin')},part:v('part'),pno:v('pno'),note:v('note'),area:v('area'),photo};
+      setStatus(o,'requested');S.orders.push(o);photo='';save();screen={n:'order',id:o.id};render();window.scrollTo(0,0)});
+  }
+  if(screen.n==='order'&&$('pf')){
+    $('pf').addEventListener('submit',e=>{e.preventDefault();const ref=$('ref').value.trim();if(!ref){$('perr').textContent='اكتب رقم عملية التحويل.';return}
+      const o=S.orders.find(x=>x.id===screen.id);o.pay=$('pf').querySelector('input[name=pm]:checked').value;o.payRef=ref;setStatus(o,'payment_sent');save();render()});
+  }
+}
+$('view').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;const o=S.orders.find(x=>x.id===screen.id);
+  if(a==='new')screen={n:'new'};
+  if(a==='home')screen={n:'home'};
+  if(a==='open')screen={n:'order',id:b.dataset.id};
+  if(a==='ok'&&o){o.ok=true;save()}
+  if(a==='wrong'&&o){setStatus(o,'returned');save()}
+  render();window.scrollTo(0,0)});
+$('reset').addEventListener('click',()=>{S={orders:[],seq:2001};save();screen={n:'home'};render()});
+render();tick();
+}
+</script>
+</body>
+</html>
